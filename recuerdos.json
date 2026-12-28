@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "slot": 1,
+    "title": "El Comienzo",
+    "image": "fotos/recuerdo-1.jpg"
+  },
+  {
+    "slot": 2,
+    "title": "Ese día",
+    "image": "fotos/recuerdo-2.jpg"
+  },
+  {
+    "slot": 3,
+    "title": "Caras chistosa",
+    "image": "fotos/recuerdo-3.jpg"
+  },
+  {
+    "slot": 4,
+    "title": "Una Aventura",
+    "image": "fotos/recuerdo-4.jpg"
+  },
+  {
+    "slot": 5,
+    "title": "Momento favorito",
+    "image": "fotos/recuerdo-5.jpg"
+  },
+  {
+    "slot": 6,
+    "title": "Lo que viene",
+    "image": "fotos/recuerdo-6.jpg"
+  }
+]
