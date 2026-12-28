@@ -4,10 +4,102 @@
 </style></head><body><div class="counter" id="counter">Recuerdos: 0/6</div><header class="hero"><div class="sun"></div><div class="cloud"></div><div class="mountain one"></div><div class="mountain two"></div><div class="hero-content"><h1>Un camino de recuerdos</h1><p>Pauli, gracias por todos los momentos compartidos, las risas y la buena energía que dejaste en esta etapa.</p><p>Quiero desearte mucho éxito, alegrías y lindas oportunidades en todo lo que venga. 🐥</p><button class="start" id="begin">Recorrer ↓</button></div></header><main class="path-section" id="camino"><h2>Seis cofres · Seis recuerdos</h2><div class="path" id="chests"><div class="empty">Preparando los recuerdos… ✨</div></div></main><footer>Una pequeña aventura llena de recuerdos ✦</footer>
 <dialog id="reveal"><div class="modal-head"><h3>¡Un recuerdo!</h3><button class="close" id="closeReveal">✕</button></div><img id="memoryImage" alt="Recuerdo"><div id="memoryTitle"></div><p style="text-align:center">Puedes volver a abrir este cofre cuando quieras. 💛</p></dialog>
 <script>
-const $=s=>document.querySelector(s);let memories=Array(6).fill(null),opened=new Set();$('#begin').onclick=()=>$('#camino').scrollIntoView({behavior:'smooth'});$('#closeReveal').onclick=()=>$('#reveal').close();
-function render(){const root=$('#chests');root.innerHTML='';memories.forEach((m,i)=>{const w=document.createElement('div');w.className='chest-wrap';const chest=document.createElement('button');chest.className='chest'+(opened.has(i)?' opened':'');chest.textContent=opened.has(i)?'✓':'🔒';chest.setAttribute('aria-label','Abrir cofre '+(i+1));chest.onclick=()=>openMemory(i);const label=document.createElement('span');label.className='note';label.textContent='Cofre '+(i+1);const action=document.createElement('button');action.textContent=opened.has(i)?'Ver recuerdo':'Abrir cofre';action.onclick=()=>openMemory(i);w.append(chest,label,action);root.append(w)});$('#counter').textContent='Recuerdos: '+opened.size+'/6'}
-const RAW_BASE='https://raw.githubusercontent.com/Juanjogomezc/Pauliapp/main/';
-function openMemory(i){const m=memories[i];if(!m){alert('Este cofre todavía está esperando su recuerdo. 💛');return}opened.add(i);const img=$('#memoryImage');const relativeUrl=new URL(m.image.replace(/^\\//,''),document.baseURI).href;img.onerror=()=>{if(img.dataset.fallback!=='relative'){img.dataset.fallback='relative';img.src=relativeUrl}else{img.alt='No se pudo cargar esta fotografía';img.style.display='none';console.error('No se pudo cargar la imagen:',m.image)}};img.dataset.fallback='raw';img.style.display='block';img.src=RAW_BASE+m.image.replace(/^\\//,'');$('#memoryTitle').textContent=m.title||'Un recuerdo especial';$('#reveal').showModal();render();if(opened.size===6)setTimeout(()=>alert('¡Encontraste todos los recuerdos! ✨'),350)}
-async function loadMemories(){const urls=[RAW_BASE+'recuerdos.json?cache='+Date.now(),new URL('recuerdos.json?cache='+Date.now(),document.baseURI).href];let lastError;for(const url of urls){try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data)||!data.length)throw Error('El archivo no contiene recuerdos');data.forEach((m,i)=>{if(i<6&&m&&m.image)memories[i]=m});if(memories.filter(Boolean).length===0)throw Error('No hay imágenes asociadas a los recuerdos');render();return}catch(error){lastError=error;console.warn('No se pudo cargar '+url,error)}}$('#chests').innerHTML='<div class="empty">No pudimos cargar los recuerdos. Recarga la página en unos segundos. ✨</div>';console.error('Error cargando recuerdos:',lastError)}
-loadMemories();
+(function(){
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const RAW_BASE = 'https://raw.githubusercontent.com/Juanjogomezc/Pauliapp/main/';
+  let memories = Array(6).fill(null);
+  const opened = new Set();
+
+  function cleanPath(path) {
+    return String(path || '').startsWith('/') ? String(path).slice(1) : String(path || '');
+  }
+
+  function render() {
+    const root = $('#chests');
+    if (!root) return;
+    root.innerHTML = '';
+    memories.forEach((memory, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'chest-wrap';
+      const chest = document.createElement('button');
+      chest.className = 'chest' + (opened.has(index) ? ' opened' : '');
+      chest.textContent = opened.has(index) ? '✓' : '🔒';
+      chest.setAttribute('aria-label', 'Abrir cofre ' + (index + 1));
+      chest.onclick = () => openMemory(index);
+      const label = document.createElement('span');
+      label.className = 'note';
+      label.textContent = 'Cofre ' + (index + 1);
+      const action = document.createElement('button');
+      action.textContent = opened.has(index) ? 'Ver recuerdo' : 'Abrir cofre';
+      action.onclick = () => openMemory(index);
+      wrap.append(chest, label, action);
+      root.append(wrap);
+    });
+    const counter = $('#counter');
+    if (counter) counter.textContent = 'Recuerdos: ' + opened.size + '/6';
+  }
+
+  function openMemory(index) {
+    const memory = memories[index];
+    if (!memory || !memory.image) {
+      alert('Este cofre todavía está esperando su recuerdo. 💛');
+      return;
+    }
+    opened.add(index);
+    const img = $('#memoryImage');
+    const relativeUrl = new URL(cleanPath(memory.image), document.baseURI).href;
+    img.onerror = function() {
+      if (img.dataset.fallback !== 'relative') {
+        img.dataset.fallback = 'relative';
+        img.src = relativeUrl;
+      } else {
+        img.style.display = 'none';
+        img.alt = 'No se pudo cargar esta fotografía';
+      }
+    };
+    img.dataset.fallback = 'raw';
+    img.style.display = 'block';
+    img.src = RAW_BASE + cleanPath(memory.image);
+    $('#memoryTitle').textContent = memory.title || 'Un recuerdo especial';
+    $('#reveal').showModal();
+    render();
+    if (opened.size === 6) setTimeout(() => alert('¡Encontraste todos los recuerdos! ✨'), 350);
+  }
+
+  async function loadMemories() {
+    const root = $('#chests');
+    const urls = [
+      RAW_BASE + 'recuerdos.json?cache=' + Date.now(),
+      new URL('recuerdos.json?cache=' + Date.now(), document.baseURI).href
+    ];
+    let lastError = null;
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('El archivo de recuerdos no tiene el formato esperado.');
+        memories = Array(6).fill(null);
+        data.forEach((item, index) => {
+          if (index < 6 && item && item.image) memories[index] = item;
+        });
+        if (!memories.some(Boolean)) throw new Error('No se encontraron recuerdos con fotografías.');
+        render();
+        return;
+      } catch (error) {
+        lastError = error;
+        console.error('Error al cargar ' + url, error);
+      }
+    }
+    if (root) root.innerHTML = '<div class="empty">No pudimos cargar los recuerdos. Comprueba tu conexión e inténtalo de nuevo. ✨</div>';
+    console.error('No fue posible cargar los recuerdos:', lastError);
+  }
+
+  const begin = $('#begin');
+  if (begin) begin.onclick = () => $('#camino').scrollIntoView({ behavior: 'smooth' });
+  const close = $('#closeReveal');
+  if (close) close.onclick = () => $('#reveal').close();
+  loadMemories();
+})();
 </script></body></html>
