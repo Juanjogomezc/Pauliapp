@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#83d5f5"><meta name="description" content="Camino de recuerdos: una aventura para descubrir seis recuerdos especiales.">
+<title>Pauliapp · Camino de recuerdos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#83d5f5;--ink:#292044;--cream:#fff5dc;--gold:#ffc94d;--panel:#f4e6c4;--pink:#f6a6bd;--mint:#9bd9b4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:var(--sky);overflow-x:hidden}
+button{font:800 1rem Nunito;cursor:pointer;border:3px solid var(--ink);border-radius:12px;padding:12px 18px;color:var(--ink);background:var(--gold);box-shadow:0 5px 0 var(--ink);transition:.12s}button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.hero{min-height:94vh;position:relative;display:grid;place-items:center;text-align:center;padding:80px 20px 110px;overflow:hidden;background:linear-gradient(#83d5f5 0 62%,#b7e8ca 62%)}
+.sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#ffe28a;right:13%;top:12%;box-shadow:0 0 0 12px #ffe28a55}
+.cloud{position:absolute;width:130px;height:38px;border-radius:40px;background:#fff5dc;top:22%;left:10%;box-shadow:28px -18px 0 -2px #fff5dc,55px 0 0 -5px #fff5dc}
+.mountain{position:absolute;bottom:22%;width:0;height:0;border-left:28vw solid transparent;border-right:28vw solid transparent;border-bottom:35vh solid #6cae91;opacity:.9}
+.mountain.one{left:-8%}.mountain.two{right:-10%;border-bottom-color:#568b83;transform:scale(.85)}
+.hero-content{position:relative;z-index:2;max-width:760px;background:#fff5dce8;border:4px solid var(--ink);border-radius:22px;padding:clamp(25px,5vw,52px);box-shadow:10px 10px 0 #292044}
+h1{font:clamp(1.4rem,4vw,2.7rem)/1.5 'Press Start 2P',monospace;margin:0 0 22px} .hero p{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:800;margin:10px}
+.start{margin-top:22px;background:var(--pink)}.down{position:absolute;bottom:28px;z-index:3;font-weight:900;letter-spacing:2px}
+.counter{position:fixed;z-index:10;top:14px;left:14px;background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+.edit-top{position:fixed;z-index:10;right:14px;top:14px}
+.path-section{position:relative;padding:60px 18px 110px;background:linear-gradient(#b7e8ca,#9bd9b4);min-height:100vh}
+.path-section h2{text-align:center;font:clamp(1rem,2.5vw,1.5rem)/1.7 'Press Start 2P';margin:0 auto 55px;max-width:800px}
+.path{max-width:850px;margin:auto;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 12%;padding:0 4%}
+.path:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:#e8c98b;border:3px solid #9c7951;border-radius:30px}
+.chest-wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:12px}.chest-wrap:nth-child(even){transform:translateY(35px)}
+.chest{width:120px;height:82px;position:relative;border:4px solid var(--ink);border-radius:12px 12px 8px 8px;background:#b96b45;box-shadow:0 7px 0 #74412f;display:grid;place-items:center;font-size:34px}
+.chest:before{content:"";position:absolute;left:-4px;right:-4px;top:22px;height:12px;background:#e4a34f;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+.chest:after{content:"";position:absolute;top:25px;left:50%;width:13px;height:18px;background:var(--gold);border:3px solid var(--ink);transform:translateX(-50%)}
+.chest.opened{background:#9b9b87;filter:saturate(.7)}.chest-wrap button{background:var(--gold);min-width:150px}
+.note{font-weight:900;background:var(--cream);padding:5px 10px;border:2px solid var(--ink);border-radius:8px}
+footer{text-align:center;padding:30px;background:#568b83;color:white;font-weight:800}
+dialog{border:4px solid var(--ink);border-radius:18px;background:var(--cream);color:var(--ink);width:min(92vw,560px);max-height:88vh;padding:24px;box-shadow:8px 8px 0 #292044}
+dialog::backdrop{background:#201735aa}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h3{font:1rem 'Press Start 2P';line-height:1.6}.close{background:var(--pink);padding:7px 12px}
+#memoryImage{display:block;max-width:100%;max-height:48vh;object-fit:contain;margin:18px auto;border:3px solid var(--ink);border-radius:10px}#memoryTitle{text-align:center;font-size:1.4rem;font-weight:900}
+.editor-intro{font-weight:700}.memory-row{border:2px solid #c7b68e;background:#fffaf0;border-radius:10px;padding:12px;margin:12px 0;display:grid;gap:8px}
+input[type=text]{font:700 1rem Nunito;padding:10px;border:2px solid var(--ink);border-radius:8px;width:100%}input[type=file]{max-width:100%}.row-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.secondary{background:var(--mint)}.danger{background:var(--pink)}
+@media(max-width:560px){.hero{min-height:90vh}.hero-content{padding:26px 18px}.path{gap:36px 8%;padding:0}.chest{width:95px;height:70px}.chest-wrap button{min-width:120px;padding:9px}.counter{font-size:.85rem}.edit-top{font-size:.85rem;padding:9px 12px}.path-section{padding-left:12px;padding-right:12px}}
+</style></head>
+<body>
+<div class="counter" id="counter">Recuerdos: 0/6</div><button class="edit-top" id="openEditor">⚙ Preparar</button>
+<header class="hero"><div class="sun"></div><div class="cloud"></div><div class="mountain one"></div><div class="mountain two"></div>
+<div class="hero-content"><h1>Camino de recuerdos</h1><p>Hay recuerdos escondidos para ti.</p><p>Baja por el camino y abre cada cofre.</p><button class="start" onclick="document.querySelector('#camino').scrollIntoView({behavior:'smooth'})">Comenzar aventura ↓</button></div><div class="down">BAJA PARA EMPEZAR ▼</div></header>
+<main class="path-section" id="camino"><h2>Seis cofres · Seis recuerdos</h2><div class="path" id="chests"></div></main>
+<footer>Una pequeña aventura llena de recuerdos ✦</footer>
+<dialog id="reveal"><div class="modal-head"><h3>¡Un recuerdo!</h3><button class="close" id="closeReveal">✕</button></div><img id="memoryImage" alt="Recuerdo"><div id="memoryTitle"></div><p style="text-align:center">Puedes volver a abrir este cofre cuando quieras. 💛</p></dialog>
+<dialog id="editor"><div class="modal-head"><h3>Preparar recuerdos</h3><button class="close" id="closeEditor">✕</button></div><p class="editor-intro">Carga hasta seis fotos y escribe un título para cada una. Se guardan en este navegador y dispositivo.</p><input type="file" id="files" accept="image/*" multiple><div id="editorRows"></div><div class="row-actions"><button class="secondary" id="save">Guardar recuerdos</button><button class="danger" id="clear">Borrar todos</button></div></dialog>
+<script>
+const DB='pauliapp-memories', STORE='photos';let memories=Array(6).fill(null),opened=new Set();
+const $=s=>document.querySelector(s);
+function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function getAll(){try{const d=await db();return await new Promise((res,rej)=>{const t=d.transaction(STORE,'readonly').objectStore(STORE).get('all');t.onsuccess=()=>res(t.result||Array(6).fill(null));t.onerror=()=>rej(t.error)})}catch(e){return Array(6).fill(null)}}
+async function putAll(){const d=await db();return new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(memories,'all');t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function render(){const root=$('#chests');root.innerHTML='';memories.forEach((m,i)=>{const w=document.createElement('div');w.className='chest-wrap';const b=document.createElement('button');b.className='chest'+(opened.has(i)?' opened':'');b.textContent=opened.has(i)?'✓':'🔒';b.setAttribute('aria-label','Abrir cofre '+(i+1));b.onclick=()=>openMemory(i);const label=document.createElement('span');label.className='note';label.textContent='Cofre '+(i+1);const action=document.createElement('button');action.textContent=opened.has(i)?'Ver recuerdo':'Abrir cofre';action.onclick=()=>openMemory(i);w.append(b,label,action);root.append(w)});$('#counter').textContent='Recuerdos: '+opened.size+'/6'}
+function openMemory(i){const m=memories[i];if(!m){alert('Este cofre aún está vacío. Pulsa “Preparar” para agregar tus fotos.');return}opened.add(i);$('#memoryImage').src=m.url;$('#memoryTitle').textContent=m.title||'Un recuerdo especial';$('#reveal').showModal();render();if(opened.size===6)setTimeout(()=>alert('¡Encontraste todos los recuerdos! ✨'),350)}
+function showEditor(){const root=$('#editorRows');root.innerHTML='';memories.forEach((m,i)=>{const row=document.createElement('div');row.className='memory-row';const label=document.createElement('strong');label.textContent='Recuerdo '+(i+1);const title=document.createElement('input');title.type='text';title.placeholder='Título del recuerdo';title.value=m?.title||'';title.dataset.index=i;const info=document.createElement('span');info.textContent=m?.name||'Sin fotografía';const remove=document.createElement('button');remove.className='danger';remove.textContent='Quitar foto';remove.onclick=()=>{memories[i]=null;showEditor()};row.append(label,title,info);if(m)row.append(remove);root.append(row)});$('#editor').showModal()}
+$('#files').addEventListener('change',async e=>{const files=[...e.target.files].slice(0,6);for(let i=0;i<files.length;i++){const slot=memories.findIndex((m,j)=>!m);if(slot<0)break;memories[slot]={url:await readFile(files[i]),name:files[i].name,title:''}}showEditor()});
+function readFile(file){return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})}
+$('#save').onclick=async()=>{document.querySelectorAll('#editorRows input').forEach(el=>{const i=+el.dataset.index;if(memories[i])memories[i].title=el.value.trim()});try{await putAll();$('#editor').close();render()}catch(e){alert('No se pudieron guardar las fotos en este dispositivo. Prueba con imágenes más pequeñas.')}};
+$('#clear').onclick=async()=>{if(!confirm('¿Borrar las seis fotos y sus títulos?'))return;memories=Array(6).fill(null);opened.clear();await putAll();showEditor();render()};
+$('#openEditor').onclick=showEditor;$('#closeEditor').onclick=()=>$('#editor').close();$('#closeReveal').onclick=()=>$('#reveal').close();
+(async()=>{memories=await getAll();render()})();
+</script></body></html>
