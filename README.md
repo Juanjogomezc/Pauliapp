@@ -1,15 +1,41 @@
 # Pauliapp · Camino de recuerdos
 
-Sitio web estático, adaptable a móviles y computadores.
+Aplicación estática independiente publicada con GitHub Pages. Usa un proyecto Supabase exclusivo de Pauliapp para autenticación, base de datos y fotos compartidas.
 
-## Publicar con GitHub Pages
-1. En el repositorio, abre **Settings → Pages**.
-2. En **Build and deployment**, elige **Deploy from a branch**.
-3. Selecciona la rama **main** y la carpeta **/(root)**.
-4. Pulsa **Save**. GitHub publicará el sitio en https://juanjogomezc.github.io/Pauliapp/
+## Enlaces
+- Página pública: https://juanjogomezc.github.io/Pauliapp/
+- Administración: https://juanjogomezc.github.io/Pauliapp/admin.html
 
-## Cómo funciona
-- Pulsa **Preparar** para cargar hasta seis imágenes y asignarles títulos.
-- Cada cofre muestra su recuerdo al abrirlo; el contador registra los cofres descubiertos.
-- Las imágenes se guardan en el almacenamiento local del navegador (IndexedDB). No se suben a GitHub ni se comparten automáticamente entre dispositivos o navegadores.
-- Si quieres que otra persona vea los mismos recuerdos desde su propio dispositivo, habrá que incorporar un servicio de almacenamiento compartido.
+## Funciones
+- Seis cofres en una aventura pixel-art adaptable a móviles y computadores.
+- La página pública solo permite descubrir los recuerdos.
+- Panel privado para iniciar sesión, cargar, reemplazar y eliminar fotos y editar títulos.
+- Fotos HEIC/HEIF de iPhone convertidas a JPEG en el navegador; también JPG, PNG y WEBP.
+- Fotos y títulos compartidos entre dispositivos.
+
+## Configuración obligatoria del backend
+GitHub Pages no incluye backend privado. Para habilitar el inicio de sesión y el almacenamiento compartido, crea un proyecto nuevo en Supabase exclusivamente para Pauliapp. No reutilices Firebase ni servicios de Mercado Norte Sur.
+
+1. Crea un proyecto en https://supabase.com/dashboard.
+2. En Project Settings → API, copia Project URL y la clave anon/publishable. Nunca uses la clave service_role.
+3. Edita config.js en este repositorio y reemplaza TU_SUPABASE_PROJECT_URL y TU_SUPABASE_ANON_OR_PUBLISHABLE_KEY.
+4. En SQL Editor, ejecuta todo el archivo supabase-setup.sql.
+5. En Authentication → Providers → Email, deja Email habilitado.
+6. En Authentication → Users, crea/invita tu usuario administrador con el correo y contraseña que usarás.
+7. En SQL Editor, autoriza solo esa cuenta (reemplaza el correo):
+
+    insert into public.admin_users (user_id)
+    select id from auth.users where email = 'TU_CORREO_ADMIN'
+    on conflict (user_id) do nothing;
+
+8. Desactiva el registro público de usuarios en Authentication → Settings / Auth configuration.
+9. Abre admin.html e inicia sesión. Carga los recuerdos y pulsa Guardar.
+
+## Seguridad
+- La clave anon/publishable es pública por diseño; RLS limita las escrituras a usuarios cuyo UUID está en admin_users.
+- No publiques nunca una clave service_role.
+- Las fotos del bucket son públicas para que la persona destinataria pueda verlas mediante el enlace; solo el administrador autorizado puede subir, cambiar o borrar.
+- El sitio público no contiene controles de administración.
+
+## Publicación
+GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
