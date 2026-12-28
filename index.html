@@ -27,7 +27,8 @@
     const root = $('#chests');
     if (!root) return;
     root.innerHTML = '';
-    memories.forEach((memory, index) => {\n      if (index > opened.size) return;
+    memories.forEach((memory, index) => {
+      if (index > opened.size) return;
       const wrap = document.createElement('div');
       wrap.className = 'chest-wrap';
       const chest = document.createElement('button');
