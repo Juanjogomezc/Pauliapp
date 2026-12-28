@@ -1,181 +1,114 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#193b32">
-<meta name="description" content="Una aventura para descubrir buenos momentos.">
-<title>Pauliapp · Buenos momentos</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#83d5f5"><meta name="description" content="Camino de recuerdos: seis cofres para descubrir."><title>Pauliapp · Camino de recuerdos</title><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--forest:#193b32;--moss:#315d49;--sage:#9eb99a;--sand:#e8d5ad;--cream:#fff9ec;--orange:#d87943;--ink:#24342e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#d9e5cf;color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer}.counter{position:fixed;z-index:20;top:14px;left:14px;padding:9px 14px;border:1px solid #ffffff70;border-radius:30px;background:#17372fe8;color:#fff;font-weight:900;box-shadow:0 5px 18px #10251d35;backdrop-filter:blur(8px)}
-.hero{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;text-align:center;padding:90px 20px 150px;background:linear-gradient(180deg,#a9d4d0 0%,#d6dfbd 50%,#789b6d 100%)}
-.hero:before,.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#294b3b55);z-index:-1}
-.sun{position:absolute;width:100px;height:100px;right:13%;top:12%;border-radius:50%;background:#ffe5a5;box-shadow:0 0 65px #fff0b8}
-.ridge{position:absolute;bottom:25%;width:0;height:0;border-left:55vw solid transparent;border-right:55vw solid transparent;border-bottom:42vh solid #6c927b;z-index:-1}
-.ridge.back{left:-35%;border-bottom-color:#8eaa8d;bottom:29%;transform:scale(.9)}
-.ridge.front{right:-42%;border-bottom-color:#496f59}
-.treeline{position:absolute;bottom:18%;left:0;width:100%;height:22%;background:linear-gradient(160deg,transparent 0 18%,#315e47 18% 22%,transparent 22% 31%,#3e6b4d 31% 38%,transparent 38%),linear-gradient(20deg,transparent 0 20%,#416e4d 20% 27%,transparent 27% 39%,#315b43 39% 48%,transparent 48%);opacity:.9}
-.hero-copy{position:relative;z-index:2;width:min(620px,100%);padding:clamp(26px,5vw,48px);border-radius:28px;background:#fff9eced;box-shadow:0 22px 70px #203f3338;border:1px solid #fff}
-.eyebrow{margin:0 0 12px;color:var(--moss);font-size:.76rem;letter-spacing:.2em;font-weight:900;text-transform:uppercase}
-h1{font:clamp(2.3rem,6vw,4.3rem)/1.02 "DM Serif Display",Georgia,serif;margin:0 0 18px;color:var(--forest)}
-.hero-copy p{font-size:1.03rem;line-height:1.65;font-weight:700;margin:10px auto;max-width:490px}
-.primary{margin-top:22px;border:0;border-radius:30px;background:var(--orange);color:white;font-weight:900;padding:14px 25px;box-shadow:0 5px 0 #98502e;transition:transform .2s,box-shadow .2s}
-.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #98502e}
-.hero-hint{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);color:#fff;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;text-shadow:0 2px 5px #234}
-.bike-view{position:absolute;z-index:4;bottom:-4px;left:50%;transform:translateX(-50%);width:min(660px,100%);height:145px;pointer-events:none}
-.bike-view svg{width:100%;height:100%;overflow:visible}
-.journey{position:relative;padding:74px 18px 190px;background:linear-gradient(#789b6d,#b6c9a2 32%,#d7dfc4 100%);overflow:hidden}
-.journey-head{text-align:center;max-width:650px;margin:0 auto 55px;position:relative;z-index:2}
-.journey-head h2{font:clamp(2rem,5vw,3rem)/1.1 "DM Serif Display",Georgia,serif;color:#173b30;margin:0 0 10px}
-.journey-head p{font-weight:800;line-height:1.5;margin:0;color:#294638}
-.route{position:relative;max-width:920px;margin:auto;display:grid;gap:54px}
-.route:before{content:"";position:absolute;left:50%;top:-30px;bottom:-30px;width:clamp(110px,24vw,220px);transform:translateX(-50%);background:#b98b5e;border:5px solid #876747;border-radius:48% 52% 44% 56%/12% 12% 10% 10%;box-shadow:inset 0 0 0 5px #d5b17e,inset 0 0 0 10px #a97d52;opacity:.95}
-.route:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#f1d8a0 0 18px,transparent 18px 34px);opacity:.75}
-.stop{position:relative;z-index:2;min-height:190px;width:calc(50% - 65px);display:flex;align-items:center}
-.stop:nth-child(odd){margin-right:auto;justify-content:flex-end}
-.stop:nth-child(even){margin-left:auto;justify-content:flex-start}
-.stop-card{width:min(100%,360px);padding:22px;border-radius:22px;background:#fff9eced;border:1px solid #fff;box-shadow:0 12px 30px #294b3425;transform:translateY(24px);opacity:0;transition:opacity .7s ease,transform .7s ease}
-.stop.visible .stop-card{opacity:1;transform:translateY(0)}
-.stop-kicker{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#668267}
-.stop-card h3{font:1.65rem "DM Serif Display",Georgia,serif;color:#1b4033;margin:5px 0 8px}
-.stop-card p{font-weight:700;line-height:1.45;margin:0 0 15px;font-size:.93rem}
-.discover{border:0;border-radius:24px;background:#254d3d;color:#fff;padding:10px 17px;font-weight:900;box-shadow:0 4px 0 #142e25}
-.discover:hover{background:#d87943}
-.marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f7e4b9;border:4px solid #78583d;color:#294b38;font-weight:900;box-shadow:0 4px 0 #78583d;z-index:3}
-.stop:nth-child(odd) .marker{margin-left:calc(50% + 32px)}
-.stop:nth-child(even) .marker{margin-left:calc(-50% - 32px)}
-.stop.found .marker{background:#e58b50;color:#fff;border-color:#9d552f;box-shadow:0 0 0 8px #e58b5040,0 4px 0 #9d552f}
-.progress-note{text-align:center;position:relative;z-index:2;margin:55px auto 0;font-weight:900;color:#254a39}
-.finish{max-width:620px;margin:65px auto 0;text-align:center;position:relative;z-index:2;background:#1c4336;color:#fff;padding:28px;border-radius:24px;box-shadow:0 14px 30px #294b3425}
-.finish h2{font:2rem "DM Serif Display",Georgia,serif;margin:0 0 8px}.finish p{margin:0;line-height:1.5;font-weight:700}
-footer{background:#17382e;color:#eaf0df;text-align:center;padding:26px 16px;font-weight:800}
-dialog{width:min(92vw,590px);max-height:90svh;overflow:auto;border:0;border-radius:24px;padding:22px;background:var(--cream);color:var(--ink);box-shadow:0 25px 90px #0b211bcc}
-dialog::backdrop{background:#10291fbb;backdrop-filter:blur(5px)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h3{font:1.8rem "DM Serif Display",Georgia,serif;color:var(--forest);margin:0}
-.close{border:0;border-radius:20px;background:#e9ddc7;padding:9px 14px;font-weight:900;color:var(--forest)}
-#memoryImage{display:block;width:100%;max-height:55svh;object-fit:contain;margin:18px auto;border-radius:16px;background:#e8e2d4}
-#memoryTitle{text-align:center;font:2rem "DM Serif Display",Georgia,serif;color:var(--forest)}
-#memoryComment{text-align:center;font-weight:800;line-height:1.6;margin:12px 5px 5px}
-@media(max-width:640px){
- .hero{min-height:92svh;padding:80px 15px 160px}.hero-copy{padding:25px 20px}.hero-copy p{font-size:.96rem}
- .bike-view{height:112px}.hero-hint{bottom:82px;font-size:.68rem;white-space:nowrap}
- .journey{padding:60px 14px 145px}.journey-head{margin-bottom:38px}
- .route{gap:32px;padding-left:10px}.route:before{left:30px;width:52px;border-width:3px}.route:after{left:30px}
- .stop,.stop:nth-child(odd),.stop:nth-child(even){width:auto;margin:0 0 0 60px;min-height:0;justify-content:flex-start}
- .stop-card{padding:18px;width:100%}.stop-card h3{font-size:1.45rem}
- .marker,.stop:nth-child(odd) .marker,.stop:nth-child(even) .marker{left:30px;top:28px;margin:0;width:42px;height:42px;transform:translate(-50%,-50%)}
- .counter{font-size:.82rem}.finish{margin-top:48px;padding:24px 18px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<div class="counter" id="counter">Momentos: 0/6</div>
-<header class="hero">
- <div class="sun"></div><div class="ridge back"></div><div class="ridge front"></div><div class="treeline"></div>
- <div class="hero-copy">
-  <p class="eyebrow">Una aventura para recordar</p>
-  <h1>Buenos momentos, grandes recuerdos</h1>
-  <p>Pauli, gracias por las risas, las aventuras y la buena energía que compartiste con nosotros.</p>
-  <p>Te esperan seis momentos de esta ruta. ¡Vamos a descubrirlos!</p>
-  <button class="primary" id="begin">Comenzar recorrido</button>
- </div>
- <div class="hero-hint">Desliza para comenzar la aventura</div>
- <div class="bike-view" aria-hidden="true">
-  <svg viewBox="0 0 660 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-   <path d="M330 150V111" stroke="#202b27" stroke-width="13" stroke-linecap="round"/>
-   <path d="M330 119C278 105 225 88 164 89L112 111" stroke="#202b27" stroke-width="14" stroke-linecap="round"/>
-   <path d="M330 119C382 105 435 88 496 89L548 111" stroke="#202b27" stroke-width="14" stroke-linecap="round"/>
-   <path d="M105 108L76 116M555 108L584 116" stroke="#202b27" stroke-width="17" stroke-linecap="round"/>
-   <path d="M290 150L330 115L370 150" stroke="#202b27" stroke-width="8" stroke-linecap="round" opacity=".9"/>
-   <path d="M302 150L330 126L358 150" stroke="#b7c7ad" stroke-width="3" stroke-linecap="round"/>
-  </svg>
- </div>
-</header>
-<main class="journey" id="camino">
- <div class="journey-head"><p class="eyebrow">Tu ruta comienza aquí</p><h2>Seis paradas, seis buenos momentos</h2><p>Avanza por el sendero. En cada parada encontrarás un recuerdo especial.</p></div>
- <div class="route" id="route"><div class="stop"><div class="stop-card">Preparando la ruta…</div></div></div>
- <p class="progress-note">Cada recuerdo descubierto completa un tramo de esta aventura.</p>
- <section class="finish"><h2>Lo mejor siempre está por venir</h2><p>Gracias por ser parte de esta ruta, Pauli. Que la próxima aventura venga llena de cosas buenas.</p></section>
-</main>
-<footer>Con cariño, por todos los buenos momentos compartidos.</footer>
-<dialog id="reveal"><div class="modal-head"><h3>Un buen momento</h3><button class="close" id="closeReveal">Cerrar</button></div><img id="memoryImage" alt="Fotografía del recuerdo"><div id="memoryTitle"></div><p id="memoryComment"></p></dialog>
+:root{--sky:#83d5f5;--ink:#292044;--cream:#fff5dc;--gold:#ffc94d;--pink:#f6a6bd}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:var(--sky);overflow-x:hidden}.hero{min-height:94vh;position:relative;display:grid;place-items:center;text-align:center;padding:70px 18px 100px;overflow:hidden;background:linear-gradient(#83d5f5 0 62%,#b7e8ca 62%)}.sun{position:absolute;width:95px;height:95px;border-radius:50%;background:#ffe28a;right:13%;top:12%;box-shadow:0 0 0 12px #ffe28a55}.cloud{position:absolute;width:125px;height:36px;border-radius:40px;background:var(--cream);top:22%;left:10%;box-shadow:28px -18px 0 -2px var(--cream),55px 0 0 -5px var(--cream)}.mountain{position:absolute;bottom:22%;width:0;height:0;border-left:28vw solid transparent;border-right:28vw solid transparent;border-bottom:35vh solid #6cae91;opacity:.9}.one{left:-8%}.two{right:-10%;border-bottom-color:#568b83;transform:scale(.85)}.hero-content{position:relative;z-index:2;width:min(100%,620px);max-width:620px;background:#fff5dce8;border:4px solid var(--ink);border-radius:22px;padding:clamp(20px,3.5vw,36px);box-shadow:10px 10px 0 var(--ink)}h1{font:clamp(1.05rem,2.5vw,1.8rem)/1.65 'Press Start 2P';margin:0 0 18px;overflow-wrap:anywhere}.hero p{max-width:530px;font-size:clamp(.98rem,1.8vw,1.12rem);line-height:1.5;font-weight:900;margin:12px auto}button{font:800 1rem Nunito;cursor:pointer;border:3px solid var(--ink);border-radius:12px;padding:12px 18px;color:var(--ink);background:var(--gold);box-shadow:0 5px 0 var(--ink)}button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.start{margin-top:20px;background:var(--pink)}.down{position:absolute;bottom:26px;font-weight:900;letter-spacing:2px}.counter{position:fixed;z-index:10;top:14px;left:14px;background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:4px 4px 0 var(--ink)}.path-section{padding:60px 18px 110px;background:linear-gradient(#b7e8ca,#9bd9b4);min-height:100vh}.path-section h2{text-align:center;font:clamp(.95rem,2.4vw,1.45rem)/1.7 'Press Start 2P';margin:0 auto 55px}.path{max-width:620px;margin:auto;position:relative;display:grid;grid-template-columns:1fr;gap:64px;padding:10px 0 20px}.path:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:#e8c98b;border:3px solid #9c7951;border-radius:30px}.chest-wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:12px}.chest-wrap:nth-child(odd){justify-self:start;margin-left:8%}.chest-wrap:nth-child(even){justify-self:end;margin-right:8%;transform:none}.chest{width:120px;height:82px;border:4px solid var(--ink);border-radius:12px 12px 8px 8px;background:#b96b45;box-shadow:0 7px 0 #74412f;display:grid;place-items:center;font-size:0;position:relative}.chest:before{content:"";position:absolute;left:-4px;right:-4px;top:22px;height:12px;background:#e4a34f;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}.chest:after{content:"";position:absolute;top:25px;left:50%;width:13px;height:18px;background:var(--gold);border:3px solid var(--ink);transform:translateX(-50%)}.chest.opened{background:#9b9b87}.note{font-weight:900;background:var(--cream);padding:5px 10px;border:2px solid var(--ink);border-radius:8px}.chest-wrap button{min-width:145px}.empty{text-align:center;font-weight:900;background:#fff5dcbb;padding:20px;border:2px dashed var(--ink);border-radius:12px;grid-column:1/-1}footer{text-align:center;padding:30px;background:#568b83;color:white;font-weight:800}dialog{border:4px solid var(--ink);border-radius:18px;background:var(--cream);color:var(--ink);width:min(92vw,560px);max-height:88vh;padding:22px;box-shadow:8px 8px 0 var(--ink)}dialog::backdrop{background:#201735aa}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h3{font:1rem 'Press Start 2P';line-height:1.6}.close{background:var(--pink);padding:7px 12px}#memoryImage{display:block;max-width:100%;max-height:48vh;object-fit:contain;margin:18px auto;border:3px solid var(--ink);border-radius:10px}#memoryTitle{text-align:center;font-size:1.4rem;font-weight:900}@media(max-width:560px){.hero{min-height:90vh;padding:54px 14px 64px}.hero-content{width:100%;padding:20px 16px}.hero p{font-size:1rem;line-height:1.45}.path{gap:48px;padding:10px 0 20px}.chest-wrap:nth-child(odd){margin-left:2%}.chest-wrap:nth-child(even){margin-right:2%}.chest{width:95px;height:70px}.chest-wrap button{min-width:115px;padding:9px}.counter{font-size:.85rem}.path-section{padding-left:12px;padding-right:12px}}
+</style></head><body><div class="counter" id="counter">Recuerdos: 0/6</div><header class="hero"><div class="sun"></div><div class="cloud"></div><div class="mountain one"></div><div class="mountain two"></div><div class="hero-content"><h1>Un camino de recuerdos</h1><p>Pauli, gracias por todos los momentos compartidos, las risas y la buena energía que dejaste en esta etapa.</p><p>Quiero desearte mucho éxito, alegrías y lindas oportunidades en todo lo que venga.</p><button class="start" id="begin">Recorrer</button></div></header><main class="path-section" id="camino"><h2>Seis cofres · Seis recuerdos</h2><div class="path" id="chests"><div class="empty">Preparando los recuerdos…</div></div></main><footer>Una pequeña aventura llena de recuerdos</footer>
+<dialog id="reveal"><div class="modal-head"><h3>Un recuerdo</h3><button class="close" id="closeReveal">Cerrar</button></div><img id="memoryImage" alt="Recuerdo"><div id="memoryTitle"></div><p id="memoryComment" style="text-align:center;font-weight:800;line-height:1.55;margin:16px 4px 4px"></p></dialog>
 <script>
 (function(){
- 'use strict';
- const $=s=>document.querySelector(s);
- const RAW_BASE='https://raw.githubusercontent.com/Juanjogomezc/Pauliapp/main/';
- let memories=Array(6).fill(null);
- const opened=new Set();
- const comments=[
-  'Qué bueno haber compartido esta etapa contigo, Pauli. Desde el principio siempre hubo buena onda.',
-  'De esos momentos que quedan guardados y que siempre sacan una sonrisa.',
-  'Gracias por tantos momentos entretenidos y por tu buena energía.',
-  'Buena foto y nos volaste la "$$$%" ese día jaja.',
-  'Entre el Gym y el ñam siempre.',
-  'Te deseo lo mejor en esta nueva etapa, Pauli. ¡Mucho éxito y que se vengan cosas increíbles!'
- ];
- const titles=['El comienzo','Ese día','Caras chistosas','Una aventura','Momento favorito','Lo que viene'];
- function cleanPath(path){return String(path||'').startsWith('/')?String(path).slice(1):String(path||'');}
- function render(){
-  const root=$('#route');root.innerHTML='';
-  memories.forEach((memory,index)=>{
-   const stop=document.createElement('article');stop.className='stop';stop.dataset.index=index;
-   const card=document.createElement('div');card.className='stop-card';
-   const kicker=document.createElement('div');kicker.className='stop-kicker';kicker.textContent='Parada '+String(index+1).padStart(2,'0');
-   const heading=document.createElement('h3');heading.textContent=titles[index];
-   const desc=document.createElement('p');desc.textContent='Hay un buen momento esperando por ti en este punto del camino.';
-   const action=document.createElement('button');action.className='discover';action.textContent=opened.has(index)?'Volver a descubrir':'Descubrir momento';
-   action.onclick=()=>openMemory(index);
-   card.append(kicker,heading,desc,action);
-   const marker=document.createElement('div');marker.className='marker';marker.textContent=String(index+1);
-   if(opened.has(index))stop.classList.add('found');
-   stop.append(card,marker);root.append(stop);
-  });
-  $('#counter').textContent='Momentos: '+opened.size+'/6';
-  observeStops();
- }
- let observer;
- function observeStops(){
-  if(observer)observer.disconnect();
-  const nodes=document.querySelectorAll('.stop');
-  if(!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('visible'));return;}
-  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.16});
-  nodes.forEach(n=>observer.observe(n));
- }
- function openMemory(index){
-  const memory=memories[index];
-  if(!memory||!memory.image){alert('Este recuerdo todavía está preparando su lugar.');return;}
-  opened.add(index);
-  const img=$('#memoryImage');
-  const relativeUrl=new URL(cleanPath(memory.image),document.baseURI).href;
-  img.onerror=function(){if(img.dataset.fallback!=='relative'){img.dataset.fallback='relative';img.src=relativeUrl;}else{img.style.display='none';img.alt='No se pudo cargar esta fotografía';}};
-  img.dataset.fallback='raw';img.style.display='block';img.src=RAW_BASE+cleanPath(memory.image);
-  $('#memoryTitle').textContent=memory.title||titles[index];
-  $('#memoryComment').textContent=comments[index]||'Gracias por ser parte de tantos buenos momentos, Pauli.';
-  $('#reveal').showModal();render();
-  if(opened.size===6)setTimeout(()=>alert('¡Completaste la ruta y descubriste los seis recuerdos!'),350);
- }
- async function loadMemories(){
-  const urls=[RAW_BASE+'recuerdos.json?cache='+Date.now(),new URL('recuerdos.json?cache='+Date.now(),document.baseURI).href];
-  let lastError;
-  for(const url of urls){try{
-   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
-   const data=await response.json();if(!Array.isArray(data))throw new Error('Formato de recuerdos no válido.');
-   memories=Array(6).fill(null);data.forEach((item,index)=>{if(index<6&&item&&item.image)memories[index]=item;});
-   if(!memories.some(Boolean))throw new Error('No se encontraron fotografías.');
-   render();return;
-  }catch(error){lastError=error;console.error('Error cargando recuerdos',error);}}
-  $('#route').innerHTML='<div class="stop-card">No pudimos cargar los recuerdos. Comprueba tu conexión e inténtalo nuevamente.</div>';
-  console.error(lastError);
- }
- $('#begin').onclick=()=>$('#camino').scrollIntoView({behavior:'smooth'});
- $('#closeReveal').onclick=()=>$('#reveal').close();
- loadMemories();
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const RAW_BASE = 'https://raw.githubusercontent.com/Juanjogomezc/Pauliapp/main/';
+  let memories = Array(6).fill(null);
+  const opened = new Set();
+  const comments = [
+    'Qué bueno haber compartido esta etapa contigo, Pauli. Desde el principio siempre hubo buena onda.',
+    'De esos momentos que quedan guardados y que siempre sacan una sonrisa.',
+    'Gracias por tantos momentos entretenidos y por tu buena energía.',
+    'Buena foto y nos volaste la "$$$%" ese día jaja.',
+    'Entre el Gym y el ñam siempre.',
+    'Te deseo lo mejor en esta nueva etapa, Pauli. ¡Mucho éxito y que se vengan cosas increíbles!'
+  ];
+
+  function cleanPath(path) {
+    return String(path || '').startsWith('/') ? String(path).slice(1) : String(path || '');
+  }
+
+  function render() {
+    const root = $('#chests');
+    if (!root) return;
+    root.innerHTML = '';
+    memories.forEach((memory, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'chest-wrap';
+      const chest = document.createElement('button');
+      chest.className = 'chest' + (opened.has(index) ? ' opened' : '');
+      chest.textContent = '';
+      chest.setAttribute('aria-label', 'Abrir cofre ' + (index + 1));
+      chest.onclick = () => openMemory(index);
+      const label = document.createElement('span');
+      label.className = 'note';
+      label.textContent = 'Cofre ' + (index + 1);
+      const action = document.createElement('button');
+      action.textContent = opened.has(index) ? 'Ver recuerdo' : 'Abrir cofre';
+      action.onclick = () => openMemory(index);
+      wrap.append(chest, label, action);
+      root.append(wrap);
+    });
+    const counter = $('#counter');
+    if (counter) counter.textContent = 'Recuerdos: ' + opened.size + '/6';
+  }
+
+  function openMemory(index) {
+    const memory = memories[index];
+    if (!memory || !memory.image) {
+      alert('Este cofre todavía está esperando su recuerdo.');
+      return;
+    }
+    opened.add(index);
+    const img = $('#memoryImage');
+    const relativeUrl = new URL(cleanPath(memory.image), document.baseURI).href;
+    img.onerror = function() {
+      if (img.dataset.fallback !== 'relative') {
+        img.dataset.fallback = 'relative';
+        img.src = relativeUrl;
+      } else {
+        img.style.display = 'none';
+        img.alt = 'No se pudo cargar esta fotografía';
+      }
+    };
+    img.dataset.fallback = 'raw';
+    img.style.display = 'block';
+    img.src = RAW_BASE + cleanPath(memory.image);
+    $('#memoryTitle').textContent = memory.title || 'Un recuerdo especial';
+    $('#memoryComment').textContent = comments[index] || 'Gracias por ser parte de tantos buenos momentos, Pauli.';
+    $('#reveal').showModal();
+    render();
+    if (opened.size === 6) setTimeout(() => alert('Encontraste todos los recuerdos.'), 350);
+  }
+
+  async function loadMemories() {
+    const root = $('#chests');
+    const urls = [
+      RAW_BASE + 'recuerdos.json?cache=' + Date.now(),
+      new URL('recuerdos.json?cache=' + Date.now(), document.baseURI).href
+    ];
+    let lastError = null;
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('El archivo de recuerdos no tiene el formato esperado.');
+        memories = Array(6).fill(null);
+        data.forEach((item, index) => {
+          if (index < 6 && item && item.image) memories[index] = item;
+        });
+        if (!memories.some(Boolean)) throw new Error('No se encontraron recuerdos con fotografías.');
+        render();
+        return;
+      } catch (error) {
+        lastError = error;
+        console.error('Error al cargar ' + url, error);
+      }
+    }
+    if (root) root.innerHTML = '<div class="empty">No pudimos cargar los recuerdos. Comprueba tu conexión e inténtalo de nuevo.</div>';
+    console.error('No fue posible cargar los recuerdos:', lastError);
+  }
+
+  const begin = $('#begin');
+  if (begin) begin.onclick = () => $('#camino').scrollIntoView({ behavior: 'smooth' });
+  const close = $('#closeReveal');
+  if (close) close.onclick = () => $('#reveal').close();
+  loadMemories();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
