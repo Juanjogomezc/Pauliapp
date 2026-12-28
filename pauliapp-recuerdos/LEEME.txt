@@ -1,0 +1,11 @@
+PAULIAPP - PUBLICAR RECUERDOS
+
+1. Descomprime este ZIP.
+2. Entra a https://github.com/Juanjogomezc/Pauliapp
+3. Abre Add file > Upload files.
+4. Arrastra el archivo recuerdos.json y la carpeta fotos completa (con sus imágenes).
+5. Confirma que los archivos queden en la raíz del repositorio: recuerdos.json y fotos/recuerdo-N.ext
+6. Pulsa Commit changes.
+7. Espera la actualización de GitHub Pages y abre https://juanjogomezc.github.io/Pauliapp/
+
+Para cambiar recuerdos en el futuro, genera un ZIP nuevo y reemplaza recuerdos.json y los archivos de fotos correspondientes.
